@@ -25,6 +25,12 @@ interface PhotoItem extends VerifiedPhoto {
   isCustom?: boolean;
 }
 
+function resolveAssetUrl(assetPath: string): string {
+  if (!assetPath.startsWith('/')) return assetPath;
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.replace(/\/$/, '')}${assetPath}`;
+}
+
 export function BeforeAfterSlider({landmark, compact = false}: BeforeAfterSliderProps) {
   const [viewMode, setViewMode] = useState<ViewMode>('curtain');
   const [position, setPosition] = useState(50);
@@ -41,6 +47,7 @@ export function BeforeAfterSlider({landmark, compact = false}: BeforeAfterSlider
   const allPhotos = useMemo<PhotoItem[]>(() => {
     const verified: PhotoItem[] = landmark.visual.photos.map((p, i) => ({
       ...p,
+      src: resolveAssetUrl(p.src),
       id: `v-${i}-${p.src}`,
     }));
     // Place user scans at the start so older archival scans naturally pair as "Wcześniej"
