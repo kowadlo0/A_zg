@@ -1,0 +1,8 @@
+{
+  "name": "Kronika Zielonej Góry",
+  "description": "Interaktywny atlas historyczny Zielonej Góry z mapą, suwakiem czasu (1222–2026) i kartami porównawczymi Kiedyś i dziś.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
